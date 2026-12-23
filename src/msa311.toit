@@ -95,10 +95,8 @@ class Msa311:
 
     if not RATE_3_9HZ <= rate <= RATE_1000HZ: throw "INVALID_RANGE"
 
-    // We always enable all three axes.
-    axes_bits := 0b111 << 5
-
-    odr_bits := axes_bits | rate
+    // The bits 5 to 7 disable the axes. We always enable all three axes.
+    odr_bits := rate
 
     if not RANGE_2G <= range <= RANGE_16G: throw "INVALID_RANGE"
     range_ = range
